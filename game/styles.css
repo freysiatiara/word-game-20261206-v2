@@ -1,0 +1,79 @@
+:root {
+  --ink: #f4f1ff; --dim: #b9b3d9; --gold: #ffd23e; --teal: #4de3c2;
+  --panel: #241b4d; --panel2: #1a1338; --line: #4a3f8f; --bad: #ff7a6b;
+  --good: #7dff9e; --sky: #0d0a24;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; min-height: 100%; background: var(--sky); }
+body {
+  font-family: "Trebuchet MS", Verdana, sans-serif; color: var(--ink);
+  background: linear-gradient(180deg, #171233 0%, #0d0a24 55%, #131a3d 100%);
+}
+#app { max-width: 1080px; margin: 0 auto; padding: 28px 24px 40px; }
+.screen { text-align: center; }
+.kicker { letter-spacing: .22em; color: var(--gold); font-weight: bold; margin: 6px 0; }
+h1 { font-size: 64px; margin: 4px 0 2px; letter-spacing: .02em; }
+.tagline { font-size: 22px; color: var(--dim); margin: 0 0 22px; font-style: italic; }
+.rules-box {
+  text-align: left; max-width: 760px; margin: 0 auto 16px; padding: 18px 26px;
+  background: var(--panel); border: 2px solid var(--line); border-radius: 14px;
+}
+.rules-box h2 { color: var(--gold); margin: 0 0 8px; letter-spacing: .14em; font-size: 18px; }
+.rules-box ol { margin: 0; padding-left: 22px; font-size: 18px; line-height: 1.65; }
+.twist-box {
+  max-width: 760px; margin: 0 auto 14px; padding: 14px 20px; font-size: 18px;
+  line-height: 1.5; background: #3a2f10; border: 2px solid var(--gold); border-radius: 14px;
+}
+.controls { color: var(--dim); font-size: 15px; }
+.meta { color: var(--dim); font-size: 15px; }
+button {
+  font: inherit; font-weight: bold; font-size: 20px; cursor: pointer;
+  color: #241503; background: var(--gold); border: 0; border-radius: 12px;
+  padding: 14px 30px; margin-top: 10px;
+}
+button:hover { filter: brightness(1.1); }
+#status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---- play screen ---- */
+.hud { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 10px; }
+.hud-box {
+  min-width: 128px; padding: 8px 14px; background: var(--panel);
+  border: 2px solid var(--line); border-radius: 10px;
+}
+.hud-label { display: block; font-size: 12px; letter-spacing: .2em; color: var(--dim); }
+.hud-value { font-size: 26px; font-weight: bold; }
+#sky {
+  position: relative; height: 380px; margin: 0 auto; max-width: 980px;
+  background: linear-gradient(180deg, #1b1545, #12102e);
+  border: 2px solid var(--line); border-radius: 14px; overflow: hidden;
+}
+.fall {
+  position: absolute; width: 62px; height: 62px; text-align: center;
+  font-weight: bold; color: #fff; background: #3b2f7d;
+  border: 2px solid #6f5fd0; border-radius: 12px; cursor: pointer; user-select: none;
+  transform: translateX(-50%);
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+}
+.fall:hover { background: #5746b8; }
+.fall.golden { background: #8a6d00; border-color: var(--gold); color: var(--gold); }
+.fall .letter { font-size: 32px; line-height: 1.05; }
+.fall .key { display: block; font-size: 11px; line-height: 1.2; color: var(--dim); font-weight: normal; }
+.feedback { min-height: 34px; font-size: 22px; font-weight: bold; margin: 12px 0 6px; color: var(--gold); }
+.feedback.bad { color: var(--bad); }
+.feedback.good { color: var(--good); }
+#tray { display: flex; gap: 8px; justify-content: center; min-height: 64px; margin: 4px 0 8px; }
+.tile {
+  width: 58px; height: 58px; line-height: 58px; text-align: center; font-size: 32px;
+  font-weight: bold; background: var(--teal); color: #06281f; border-radius: 10px;
+}
+.tile.wild { background: var(--gold); color: #241503; }
+.tile.golden { background: var(--gold); color: #241503; box-shadow: 0 0 12px var(--gold); }
+.tile.empty { background: transparent; border: 2px dashed var(--line); color: var(--dim); font-size: 20px; }
+.play-actions button { font-size: 17px; padding: 11px 22px; margin: 0 6px; }
+#btn-clear { background: #5a5478; color: #fff; }
+.banked-line { color: var(--dim); font-size: 16px; margin-top: 12px; }
+/* ---- end screen ---- */
+.final-score { font-size: 26px; }
+.final-score #end-score { display: block; font-size: 72px; font-weight: bold; color: var(--gold); }
+.end-stats { font-size: 20px; line-height: 1.7; }
+.end-note { max-width: 640px; margin: 18px auto; color: var(--dim); font-size: 17px; line-height: 1.6; }

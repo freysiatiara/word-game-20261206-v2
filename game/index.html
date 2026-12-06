@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Letterfall — catch the rain, spell the storm</title>
+<link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+<main id="app" aria-label="Letterfall: a word game">
+  <section id="screen-start" class="screen">
+    <p class="kicker">🌧 A WORD GAME IN REAL TIME 🌧</p>
+    <h1>Letterfall</h1>
+    <p class="tagline">Catch the rain. Spell the storm.</p>
+    <div class="rules-box">
+      <h2>HOW TO PLAY</h2>
+      <ol>
+        <li><b>Letters rain down</b> in 7 columns — click one (or press keys 1–7) to catch it into your tray.</li>
+        <li><b>Bank a real word</b> of 3+ letters: press Enter or the BANK button. Longer words score much more.</li>
+        <li><b>Valid word:</b> points = letters² × 10, times your combo (×1 → ×5). Wrong word: lose a heart.</li>
+        <li><b>90 seconds, 3 hearts.</b> Bank as many words as you can before the storm ends.</li>
+      </ol>
+    </div>
+    <div class="twist-box">
+      <b>✦ THE TWIST:</b> catch the <b>same letter twice in a row</b> and you charge a
+      <b>WILDCARD ★</b> — it stands for ANY letter when you bank. Golden letters double a bank.
+    </div>
+    <p class="controls">CONTROLS — mouse: click a falling letter · keys 1–7: catch lowest letter in a column · Enter: bank word · Backspace: drop last tile · Esc: clear tray</p>
+    <p class="meta">90 seconds · 3 hearts · best score 0</p>
+    <button id="btn-start" type="button">▶ START THE STORM</button>
+  </section>
+
+  <section id="screen-play" class="screen" hidden>
+    <header class="hud">
+      <div class="hud-box"><span class="hud-label">SCORE</span><span id="hud-score" class="hud-value">0</span></div>
+      <div class="hud-box"><span class="hud-label">TIME</span><span id="hud-time" class="hud-value">90</span></div>
+      <div class="hud-box"><span class="hud-label">COMBO</span><span id="hud-combo" class="hud-value">×1</span></div>
+      <div class="hud-box"><span class="hud-label">HEARTS</span><span id="hud-hearts" class="hud-value">♥ ♥ ♥</span></div>
+      <div class="hud-box"><span class="hud-label">WILDCARD</span><span id="hud-wild" class="hud-value">—</span></div>
+    </header>
+    <div id="sky" aria-label="Falling letters"></div>
+    <p id="feedback" class="feedback">Catch letters, then bank a word!</p>
+    <div id="tray" aria-label="Your letter tray"></div>
+    <div class="play-actions">
+      <button id="btn-bank" type="button">BANK WORD ⏎</button>
+      <button id="btn-clear" type="button">CLEAR ✕</button>
+    </div>
+    <p id="banked" class="banked-line">Words banked: —</p>
+  </section>
+
+  <section id="screen-end" class="screen" hidden>
+    <p class="kicker">⛈ THE STORM HAS PASSED ⛈</p>
+    <h1 id="end-title">Storm Over!</h1>
+    <p class="final-score"><span class="hud-label">FINAL SCORE</span><span id="end-score">0</span></p>
+    <div class="end-stats">
+      <p id="end-words">Words banked: 0</p>
+      <p id="end-best">Best word: —</p>
+      <p id="end-longest">Longest word: —</p>
+    </div>
+    <p class="end-note">Every word you banked was spelled from letters you caught mid-fall — no quiz, no multiple choice, just rain and quick hands.</p>
+    <button id="btn-again" type="button">↻ PLAY AGAIN</button>
+  </section>
+</main>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
